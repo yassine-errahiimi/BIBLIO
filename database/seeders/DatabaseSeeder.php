@@ -24,8 +24,8 @@ class DatabaseSeeder extends Seeder
 
         // Seed books
         $this->call(CategorySeeder::class);
-        $this->call(BookSeeder::class);
         $this->call(TagSeeder::class);
         $this->call(TypeSeeder::class);
+        $this->call(BookSeeder::class);
     }
 }

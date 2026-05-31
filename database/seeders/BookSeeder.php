@@ -12,6 +12,9 @@ class BookSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Book::factory()->count(20)->create();
+        $tags = \App\Models\Tag::all();
+        \App\Models\Book::factory()->count(20)->create()->each(function ($book) use ($tags) {
+            $book->tags()->attach($tags->random(rand(1, 3))->pluck('id'));
+        });
     }
 }

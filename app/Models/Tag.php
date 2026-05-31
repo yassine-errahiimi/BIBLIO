@@ -9,4 +9,9 @@ class Tag extends Model
 {
     /** @use HasFactory<\Database\Factories\TagsFactory> */
     use HasFactory;
+
+    public function books()
+    {
+        return $this->belongsToMany(Book::class);
+    }
 }

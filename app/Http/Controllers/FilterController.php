@@ -10,32 +10,8 @@ use App\Models\Type;
 
 class FilterController extends Controller
 {
-    public function __invoke(Request $request): mixed
+    public function __invoke(): mixed
     {
-        $books = Book::query()->with("category");
-
-        if ($request->input("category")) {
-            $books->whereHas("category", function ($query) use ($request) {
-                $query->where("name", $request->input("category"));
-            });
-        }
-
-        $order = match ($request->input("sort_by")) {
-            "date" => "created_at",
-            "prix" => "prix",
-            "titre" => "designation",
-            default => null,
-        };
-
-        if ($order) {
-            $books->orderBy($order);
-        }
-
-        return view("books", [
-            "books" => $books->paginate(5)->withQueryString(),
-            "categories" => Category::all(),
-            "tags" => Tag::all(),
-            "types" => Type::all(),
-        ]);
+        return view("books");
     }
 }

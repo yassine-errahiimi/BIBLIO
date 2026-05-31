@@ -13,6 +13,10 @@ Route::get("/books", FilterController::class)->name("books");
 
 Route::resource("book", BookController::class);
 
+Route::post("/book/{book}/send-email", [BookController::class, "sendEmail"])
+    ->middleware("auth")
+    ->name("book.sendEmail");
+
 Route::view("/dashboard", "dashboard")
     ->middleware(["auth", "verified"])
     ->name("dashboard");
@@ -28,5 +32,14 @@ Route::middleware("auth")->group(function () {
         "profile.destroy",
     );
 });
+
+// Language switch
+Route::post("/language", function (Illuminate\Http\Request $request) {
+    $locale = $request->input("locale");
+    if (in_array($locale, ["en", "fr"])) {
+        session()->put("locale", $locale);
+    }
+    return redirect()->back();
+})->name("language.switch");
 
 require __DIR__ . "/auth.php";

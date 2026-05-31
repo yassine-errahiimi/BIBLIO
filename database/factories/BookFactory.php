@@ -21,9 +21,8 @@ class BookFactory extends Factory
             "description" => $this->faker->paragraph(),
             "type" => $this->faker->randomElement([
                 "Texte",
-                "Image",
-                "Audio",
-                "Video",
+                "Audible",
+                "E-Book",
             ]),
             "langue" => $this->faker->randomElement([
                 "Arabe",
@@ -35,7 +34,9 @@ class BookFactory extends Factory
             "editeur" => $this->faker->company(),
             "prix" => $this->faker->randomFloat(2, 0, 900),
             "auteur" => $this->faker->name(),
-            "cover" => "no_cover.jpg",
+            "cover" => $this->faker->randomElement(
+                array_map(fn($i) => "$i.jpg", range(1, 52))
+            ),
             "category_id" => $this->faker->randomElement([1, 2, 3, 4, 5, 6]),
         ];
     }

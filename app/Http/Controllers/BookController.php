@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Book;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Auth;
+use App\Mail\BookDetailsMail;
 
 class BookController extends Controller
 {
@@ -57,7 +60,7 @@ class BookController extends Controller
             "editeur" => $request->editeur,
             "auteur" => $request->auteur,
             "prix" => $request->prix,
-            "cagtegorie" => $request->categorie,
+            "category_id" => $request->categorie,
             "description" => $request->description,
             "cover" => $coverName,
         ]);
@@ -119,7 +122,7 @@ class BookController extends Controller
             "langue" => $request->langue,
             "editeur" => $request->editeur,
             "auteur" => $request->auteur,
-            "categorie" => $request->categorie,
+            "category_id" => $request->categorie,
             "prix" => $request->prix,
             "description" => $request->description,
             "cover" => $coverName,
@@ -147,5 +150,21 @@ class BookController extends Controller
         return redirect()
             ->back()
             ->with("success", "$book->designation deleted successfully.");
+    }
+
+    /**
+     * Send book details via email.
+     */
+    public function sendEmail(Book $book)
+    {
+        $user = Auth::user();
+
+        if (!$user) {
+            return redirect()->route('login')->with('error', __('messages.email_error'));
+        }
+
+        Mail::to($user->email)->send(new BookDetailsMail($book));
+
+        return redirect()->back()->with('success', __('messages.email_sent'));
     }
 }
